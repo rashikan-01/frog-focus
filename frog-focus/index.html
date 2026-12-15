@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frog Focus</title>
+<meta name="claude:search" content="Frog Focus is a pomodoro focus timer with a pixel-art frog mascot. Start a 25-minute session and the frog gets happier as you focus; finished sessions earn points to feed him by dragging food onto him. Pastel pink and green retro handheld look. Similar to a Tamagotchi-style study timer.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+ <section class="panel">
+  <div class="ph"><i class="dot"></i><span>FOCUS TIME</span><span class="dl"></span></div>
+  <div class="stage" id="stage" data-m="sleep">
+   <button id="mute" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+   <div class="durs" id="durs"></div>
+   <span class="sp">✦</span><span class="sp">✦</span><span class="sp">✦</span>
+   <span class="zz">Z</span><span class="zz b">z</span>
+   <img id="frog" src="images/frog.png" alt="Your frog" draggable="false">
+   <div class="bubble" id="bubble" aria-live="polite">zzzz…</div>
+   <div class="curtask" id="cur" hidden></div>
+  </div>
+  <div class="bar">
+   <div class="tm"><span id="time">25:00</span><button id="reset" title="Reset" aria-label="Reset timer">↺</button></div>
+   <button id="go">START</button>
+  </div>
+ </section>
+ <section>
+  <div class="panel">
+   <div class="ph pink"><i class="dot"></i><span>DRAG TO FEED FROG</span><span class="dl"></span></div>
+   <div class="foods" id="foods"></div>
+  </div>
+  <div class="panel" style="margin-top:12px">
+   <div class="stat"><span>POINTS</span><span id="pts">0</span></div>
+   <div class="stat"><span>TOTAL EATEN</span><span id="eaten">0</span></div>
+   <div class="stat"><span>TOTAL FOCUS</span><span id="focus">0 MINS</span></div>
+   <div class="stat"><span>DAY STREAK</span><span id="streak">0</span></div>
+  </div>
+  <p class="hint">Finish a session to earn 1 point per minute. Drag food onto the frog, or tap it, to feed him.</p>
+ </section>
+</div>
+<div class="wrap2">
+ <div class="panel">
+  <div class="ph"><i class="dot"></i><div class="tabs"><button id="tabT" class="on">TO-DO</button><button id="tabH">HISTORY</button></div><span class="dl"></span></div>
+  <div id="vT">
+   <form class="tf" id="tf"><input id="tin" maxlength="80" placeholder="Add a task, e.g. DSA: arrays" aria-label="New task"><select id="tpr" aria-label="Priority"><option value="1">HIGH</option><option value="2" selected>MEDIUM</option><option value="3">LOW</option></select><button type="submit">ADD</button></form>
+   <ul class="tlist" id="tlist"></ul>
+  </div>
+  <div id="vH" hidden>
+   <div class="hh"><span><span id="hsum"></span><br><span id="htop"></span></span><button id="hcsv">EXPORT CSV</button></div>
+   <ul class="tlist" id="hlist"></ul>
+  </div>
+ </div>
+</div>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt">
+ <form class="mbox" id="mform"><h2 id="mt">Session complete! 🐸</h2><p><span id="mmins">25</span> minutes focused. What did you study or work on?</p><input id="mnote" list="sugg" maxlength="80" placeholder="e.g. DSA: binary search" autocomplete="off"><datalist id="sugg"></datalist><div class="mrow"><button type="button" id="mskip">SKIP</button><button type="submit" class="pri">SAVE</button></div></form>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
